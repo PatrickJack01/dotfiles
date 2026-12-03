@@ -317,6 +317,15 @@ hl.bind(mainMod .. " + mouse_up",   hl.dsp.focus({ workspace = "e-1" }))
 hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(),   { mouse = true })
 hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
 
+-- Toggle screen mirroring of all external monitors to the laptop panel (see monitors.lua)
+hl.bind(mainMod .. " + SHIFT + P", function() toggle_mirror() end)
+
+-- Lock screen (goes through hypridle's lock_cmd, so no double hyprlock)
+hl.bind(mainMod .. " + CTRL + L", hl.dsp.exec_cmd("loginctl lock-session"))
+
+-- Switch user: opens the GDM login screen; this session stays locked and running. Works on the lock screen too.
+hl.bind(mainMod .. " + CTRL + U", hl.dsp.exec_cmd("dbus-send --system --type=method_call --dest=org.gnome.DisplayManager /org/gnome/DisplayManager/LocalDisplayFactory org.gnome.DisplayManager.LocalDisplayFactory.CreateTransientDisplay"), { locked = true })
+
 -- Laptop multimedia keys for volume and LCD brightness
 hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"), { locked = true, repeating = true })
 hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"),      { locked = true, repeating = true })
